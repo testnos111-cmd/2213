@@ -55,8 +55,17 @@ app.post("*", (req : express.Request , res : express.Response)=>{
 
 
 /* Run Server */
-app.listen(serverOption.port,async ()=>{
-    Util.printConsole(`SERVER LISTING ON ${serverOption.port}`, "alert"); 
+app.listen(serverOption.port, "0.0.0.0", async ()=>{
+
+    Util.printConsole(`SERVER LISTING ON ${serverOption.port}`, "alert");
+
+    /** START SCRIPT */
+    Util.printConsole(`START OPENING PROCESS!`, "alert")
+
+    await Util.setLifeFive()
+
+    await Util.setKeyThree()
+})
 
     /** START SCRIPT */
 
