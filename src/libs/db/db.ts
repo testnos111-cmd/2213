@@ -1,13 +1,16 @@
 import { MongoClient } from 'mongodb'
-import { printConsole } from "../util";
-
 
 async function connect() {
-  const client = await MongoClient.connect(
-    'mongodb://127.0.0.1:27017',
-    {}
-  )
+  const uri = process.env.MONGO_URI
+
+  if (!uri) {
+    throw new Error('MONGO_URI environment variable is not set')
+  }
+
+  const client = new MongoClient(uri)
+  await client.connect()
+
   return client.db('kcr-db')
 }
 
-export { connect };
+export { connect }
